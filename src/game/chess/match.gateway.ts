@@ -139,9 +139,7 @@ export class MatchGateway implements OnGatewayConnection, OnGatewayDisconnect {
   notifyFinishedMatch(payload: OnFinishedMatch) {
     const { matchID } = payload;
 
-    this.server.in(matchID).emit(MATCH_EVENTS.FINISHED_MATCH, {
-      payload,
-    });
+    this.server.in(matchID).emit(MATCH_EVENTS.FINISHED_MATCH, payload);
 
     this.server.in(matchID).disconnectSockets();
   }

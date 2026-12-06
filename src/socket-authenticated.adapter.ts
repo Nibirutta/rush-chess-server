@@ -64,7 +64,7 @@ export class SocketAuthenticatedAdapter extends IoAdapter {
   createIOServer(port: number, options?: ServerOptions): Server {
     const server: Server = super.createIOServer(port, {
       ...options,
-      corsOptions,
+      cors: corsOptions,
     });
 
     server.of(LobbyNamespace).use(this.validateBeforeConnection);

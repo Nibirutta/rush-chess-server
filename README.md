@@ -35,7 +35,7 @@ Regras de validação:
 
 - `nickname`: texto obrigatório com 2 a 20 caracteres.
 - `username`: texto obrigatório com 4 a 20 caracteres.
-- `password`: texto obrigatório, com senha forte, de até 20 caracteres.
+- `password`: texto obrigatório, com senha forte (acima de 8 caracteres, contendo pelo menos 1 caractere especial, 1 número, 1 maiúscula e 1 minúscula), de até 20 caracteres.
 
 **Resposta `201 Created`:**
 
@@ -390,13 +390,11 @@ Notifica o encerramento da partida. O resultado é enviado dentro do campo
 
 ```json
 {
-  "payload": {
-    "matchID": "uuid-da-partida",
-    "reason": "Checkmate",
-    "playerIDs": ["uuid-do-jogador-1", "uuid-do-jogador-2"],
-    "winnerID": "uuid-do-vencedor",
-    "loserID": "uuid-do-perdedor"
-  }
+  "matchID": "uuid-da-partida",
+  "reason": "Checkmate",
+  "playerIDs": ["uuid-do-jogador-1", "uuid-do-jogador-2"],
+  "winnerID": "uuid-do-vencedor",
+  "loserID": "uuid-do-perdedor"
 }
 ```
 
