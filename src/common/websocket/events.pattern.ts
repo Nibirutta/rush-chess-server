@@ -20,5 +20,6 @@ export const LOBBY_EVENTS = {
   INVITE: 'notify_invite',
   INVITE_ACCEPTED: 'notify_invite_accepted',
   INVITE_NOT_ACCEPTED: 'notify_invite_not_accepted',
+  INVITE_CANCELLED: 'notify_invite_cancelled',
   INVITE_EXPIRED: 'notify_invite_expired',
 } as const;

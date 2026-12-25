@@ -153,6 +153,21 @@ export class LobbyService {
     return inviteTicket;
   }
 
+  async cancelInvite(inviteID: string): Promise<void> {
+    const foundInvite = await this.inviteQueues.getJob(inviteID);
+
+    if (!foundInvite) {
+      throw new InviteNotFoundError('Invite not found');
+    }
+
+    const { challengerID, opponentID } = foundInvite.data;
+
+    await foundInvite.remove();
+
+    await this.changePlayerStatus(challengerID, PlayerStatus.Ready);
+    await this.changePlayerStatus(opponentID, PlayerStatus.Ready);
+  }
+
   async resolveInvite(inviteID: string, accepted: boolean): Promise<void> {
     const foundInvite = await this.inviteQueues.getJob(inviteID);
 

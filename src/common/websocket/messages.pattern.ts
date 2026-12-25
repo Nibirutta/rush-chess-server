@@ -5,6 +5,7 @@ export const GENERAL_MESSAGES = {
 export const LOBBY_MESSAGES = {
   SEND_MESSAGE: 'send_message',
   SEND_INVITE: 'send_invite',
+  CANCEL_INVITE: 'cancel_invite',
   INVITE_RESPONSE: 'invite_response',
   SET_PLAYER_STATUS: 'set_player_status',
 } as const;

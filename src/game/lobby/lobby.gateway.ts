@@ -25,7 +25,11 @@ import {
 import { Server } from 'socket.io';
 import { LobbyService } from './lobby.service';
 import { SendMessageDTO } from '../dto/message.dto';
-import { InviteResponseDTO, SendInviteDTO } from '../dto/invite.dto';
+import {
+  CancelInviteDTO,
+  InviteResponseDTO,
+  SendInviteDTO,
+} from '../dto/invite.dto';
 import { SetPlayerStatusDTO } from '../dto/lobby.dto';
 
 @WebSocketGateway({
@@ -106,6 +110,22 @@ export class LobbyGateway implements OnGatewayConnection, OnGatewayDisconnect {
         challenger: inviteTicket.challengerNickname,
       });
     }
+  }
+
+  @SubscribeMessage(LOBBY_MESSAGES.CANCEL_INVITE)
+  async cancelInvite(
+    @MessageBody() cancelInviteDTO: CancelInviteDTO,
+    @ConnectedSocket() client: BaseSocket,
+  ): Promise<void> {
+    const { inviteID } = cancelInviteDTO;
+    const inviteRoom = inviteID;
+
+    client.to(inviteRoom).emit(LOBBY_EVENTS.INVITE_CANCELLED, {
+      message: 'Invite cancelled',
+    });
+    this.server.socketsLeave(inviteRoom);
+
+    await this.lobbyService.cancelInvite(inviteID);
   }
 
   @SubscribeMessage(LOBBY_MESSAGES.INVITE_RESPONSE)

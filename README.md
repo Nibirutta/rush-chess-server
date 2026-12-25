@@ -183,6 +183,16 @@ Convida um jogador online para uma partida.
 }
 ```
 
+##### `cancel_invite`
+
+Cancela o convite enviado.
+
+```json
+{
+  "inviteID": "uuid-do-convite",
+}
+```
+
 ##### `invite_response`
 
 Aceita ou recusa um convite recebido.
@@ -269,6 +279,16 @@ Enviado aos participantes quando o convite expira:
 ```json
 {
   "message": "Invite expired"
+}
+```
+
+##### `notify_invite_cancelled`
+
+Enviado ao oponente quando o convite é cancelado:
+
+```json
+{
+  "message": "Invite cancelled"
 }
 ```
 

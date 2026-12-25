@@ -10,6 +10,12 @@ export class InviteResponseDTO {
   accepted: boolean;
 }
 
+export class CancelInviteDTO {
+  @IsNotEmpty()
+  @IsUUID()
+  inviteID: string;
+}
+
 export class SendInviteDTO {
   @IsNotEmpty()
   @IsString()
