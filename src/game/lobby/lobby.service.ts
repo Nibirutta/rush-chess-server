@@ -147,6 +147,8 @@ export class LobbyService {
     const inviteTicket: InviteTicket = {
       inviteID: inviteID,
       challengerNickname: retrievedPlayer.nickname,
+      opponentNickname: retrievedOpponent.nickname,
+      challengerSocketID: retrievedPlayer.socketID,
       opponentSocketID: retrievedOpponent.socketID,
     };
 

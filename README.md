@@ -248,12 +248,13 @@ Emitido para todos os jogadores quando uma mensagem é criada:
 
 ##### `notify_invite`
 
-Enviado somente ao oponente convidado:
+Enviado aos jogadores que integram o convite (desafiante & oponente):
 
 ```json
 {
   "inviteID": "uuid-do-convite",
-  "challenger": "Nickname do desafiante"
+  "challenger": "Nickname do desafiante",
+  "opponent": "Nickname do oponente"
 }
 ```
 

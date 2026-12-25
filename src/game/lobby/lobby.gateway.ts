@@ -93,21 +93,27 @@ export class LobbyGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @ConnectedSocket() client: BaseSocket,
   ): Promise<void> {
     const { playerID } = client.data;
-    const socketID = client.id;
     const { opponentID } = sendInviteDTO;
 
     const inviteTicket = await this.lobbyService.invite(playerID, opponentID);
 
     if (inviteTicket) {
-      const inviteRoom = inviteTicket.inviteID;
+      const {
+        inviteID,
+        challengerSocketID,
+        challengerNickname,
+        opponentSocketID,
+        opponentNickname,
+      } = inviteTicket;
 
       this.server
-        .to([socketID, inviteTicket.opponentSocketID])
-        .socketsJoin(inviteRoom);
+        .to([challengerSocketID, opponentSocketID])
+        .socketsJoin(inviteID);
 
-      client.to(inviteTicket.opponentSocketID).emit(LOBBY_EVENTS.INVITE, {
-        inviteID: inviteTicket.inviteID,
-        challenger: inviteTicket.challengerNickname,
+      client.in(inviteID).emit(LOBBY_EVENTS.INVITE, {
+        inviteID: inviteID,
+        challenger: challengerNickname,
+        opponent: opponentNickname,
       });
     }
   }
