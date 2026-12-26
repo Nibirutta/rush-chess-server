@@ -110,7 +110,7 @@ export class LobbyGateway implements OnGatewayConnection, OnGatewayDisconnect {
         .to([challengerSocketID, opponentSocketID])
         .socketsJoin(inviteID);
 
-      client.in(inviteID).emit(LOBBY_EVENTS.INVITE, {
+      this.server.in(inviteID).emit(LOBBY_EVENTS.INVITE, {
         inviteID: inviteID,
         challenger: challengerNickname,
         opponent: opponentNickname,
