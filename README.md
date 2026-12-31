@@ -368,25 +368,31 @@ Enviado ao conectar com sucesso à partida:
 
 ```json
 {
-  "matchID": "uuid-da-partida",
-  "matchState": "started",
-  "turn": "w",
-  "fenHistory": ["posição-FEN"],
-  "playerWhiteID": "uuid-do-jogador-de-brancas",
-  "isWhiteConnected": true,
-  "playerBlackID": "uuid-do-jogador-de-pretas",
-  "isBlackConnected": true,
-  "spectators": [],
-  "drawAvailable": false
+  "match": {
+    "matchID": "uuid-da-partida",
+    "matchState": "started",
+    "turn": "w",
+    "fenHistory": ["posição-FEN"],
+    "playerWhiteID": "uuid-do-jogador-de-brancas",
+    "isWhiteConnected": true,
+    "playerBlackID": "uuid-do-jogador-de-pretas",
+    "isBlackConnected": true,
+    "spectators": [],
+    "drawAvailable": false
+  },
+  "role": "participant"
 }
 ```
 
-`matchState` pode ser `waiting` ou `started`, e `turn` pode ser `w` ou `b`.
+`role` é `participant` para um dos jogadores da partida ou `spectator` para
+um espectador. Dentro de `match`, `matchState` pode ser `waiting` ou
+`started`, e `turn` pode ser `w` ou `b`.
 
 ##### `notify_match_update`
 
 Emitido aos participantes e espectadores quando o estado da partida é
-atualizado. O payload possui o mesmo formato do objeto `match` acima.
+atualizado. O payload possui o mesmo formato do objeto `match` no evento
+`notify_load_match`.
 
 ##### `notify_available_moves`
 

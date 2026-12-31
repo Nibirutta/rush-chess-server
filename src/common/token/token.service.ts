@@ -10,7 +10,7 @@ import {
   DecodedAccessToken,
   DecodedSessionToken,
   DecodedResetToken,
-} from '../interfaces/decoded-token.interface';
+} from '../interfaces/token.interface';
 import {
   FailedTokenValidationError,
   SecretMapEmptyError,

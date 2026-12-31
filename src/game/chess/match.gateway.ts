@@ -48,12 +48,12 @@ export class MatchGateway implements OnGatewayConnection, OnGatewayDisconnect {
     const matchID = client.handshake.query.matchID;
     const { playerID } = client.data;
 
-    const ongoingMatch =
+    const connectionData =
       typeof matchID === 'string'
         ? await this.matchService.connectToMatch(matchID, playerID)
         : undefined;
 
-    if (!ongoingMatch) {
+    if (!connectionData || !connectionData.match) {
       client.emit(MATCH_EVENTS.INVALID_MATCH);
 
       client.disconnect();
@@ -61,9 +61,11 @@ export class MatchGateway implements OnGatewayConnection, OnGatewayDisconnect {
       return;
     }
 
-    await client.join(ongoingMatch.matchID);
+    const { match } = connectionData;
 
-    client.emit(MATCH_EVENTS.LOAD_MATCH, ongoingMatch);
+    await client.join(match.matchID);
+
+    client.emit(MATCH_EVENTS.LOAD_MATCH, connectionData);
   }
 
   async handleDisconnect(client: BaseSocket): Promise<void> {

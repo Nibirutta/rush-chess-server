@@ -34,8 +34,8 @@ export * from './filters/http-domain-exception.filter';
 export * from './filters/ws-domain-exception.filter';
 
 // Interfaces
-export * from './interfaces/decoded-token.interface';
-export * from './interfaces/ongoing-match.interface';
+export * from './interfaces/token.interface';
+export * from './interfaces/match.interface';
 
 // Config
 export * from './config/chess-config.module';
@@ -56,3 +56,4 @@ export * from './token/token.service';
 // Types
 export * from './types/draw.types';
 export * from './types/socket.types';
+export * from './types/player.types';

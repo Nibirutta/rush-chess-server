@@ -1,5 +1,5 @@
 import { PlayerStatus } from '../enums/player-status.enum';
-import { OngoingMatchData as OnMatchUpdate } from '../interfaces/ongoing-match.interface';
+import { OngoingMatchData as OnMatchUpdate } from '../interfaces/match.interface';
 import { DrawType } from '../types/draw.types';
 import { DOMAIN_EVENTS_PATTERN } from './domain-events.pattern';
 import { Square } from 'chess.js';

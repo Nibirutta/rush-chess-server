@@ -20,6 +20,7 @@ import {
 } from '../queues/game-queues.constants';
 import { MatchRepository } from './match.repository';
 import { Prisma } from 'src/generated/prisma/client';
+import { ConnectionData } from '../interfaces/connection.interface';
 
 @Injectable()
 export class MatchService {
@@ -104,10 +105,14 @@ export class MatchService {
   async connectToMatch(
     matchID: string,
     connectedPlayerID: string,
-  ): Promise<OngoingMatchData | undefined> {
+  ): Promise<ConnectionData> {
     const ongoingMatch = await this.matchRepository.get(matchID);
+    const connectionData: ConnectionData = {
+      match: undefined,
+      role: undefined,
+    };
 
-    if (!ongoingMatch) return;
+    if (!ongoingMatch) return connectionData;
 
     const { playerWhiteID, playerBlackID, spectators } = ongoingMatch;
     const updatedSpectators: string[] = spectators ? spectators : [];
@@ -117,15 +122,21 @@ export class MatchService {
         isWhiteConnected: true,
       });
 
+      connectionData.role = 'participant';
+
       await this.initiateMatchIfBothPlayersAreConnected(matchID);
     } else if (playerBlackID === connectedPlayerID) {
       await this.matchRepository.update(matchID, {
         isBlackConnected: true,
       });
 
+      connectionData.role = 'participant';
+
       await this.initiateMatchIfBothPlayersAreConnected(matchID);
     } else if (!updatedSpectators.includes(connectedPlayerID)) {
       updatedSpectators.push(connectedPlayerID);
+
+      connectionData.role = 'spectator';
 
       await this.matchRepository.update(matchID, {
         spectators: updatedSpectators,
@@ -134,7 +145,9 @@ export class MatchService {
 
     const updatedMatch = await this.matchRepository.get(matchID);
 
-    return updatedMatch;
+    connectionData.match = updatedMatch;
+
+    return connectionData;
   }
 
   private async initiateMatchIfBothPlayersAreConnected(
