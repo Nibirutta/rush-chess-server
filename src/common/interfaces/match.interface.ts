@@ -7,6 +7,6 @@ export interface OngoingMatchData {
   isWhiteConnected: boolean;
   playerBlackID: string;
   isBlackConnected: boolean;
-  spectators?: string[];
+  spectators: string[];
   drawAvailable: boolean;
 }

@@ -64,12 +64,13 @@ export class MatchService {
     await this.matchRepository.save(matchID, {
       matchID: matchID,
       matchState: 'waiting',
-      fenHistory: [DEFAULT_POSITION],
       turn: 'w',
+      fenHistory: [DEFAULT_POSITION],
       playerWhiteID: playerAsWhiteID,
       isWhiteConnected: false,
       playerBlackID: playerAsBlackID,
       isBlackConnected: false,
+      spectators: [],
       drawAvailable: false,
     });
 
